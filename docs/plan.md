@@ -134,6 +134,6 @@ and tests with docs. Each finding has a fix and a test.
 | F9 | One scan can hold the store thread | `SCAN_MAX` | `scans_respect_bounds_limits_and_direction` |
 | F10 | No directory fsync for a new file | `sync_parent` on Unix | code review |
 | F11 | No conformance test | `tests/conformance.rs` | CI |
-| F12 | Session wiring through `app().run()` is untested | `scripts/smoke-sessions.sh` in CI | CI |
+| F12 | Session wiring through `app().run()` is untested | `cargo xtask smoke-sessions` in CI | CI |
 | F13 | Verus floats to the newest release; floor and order unproved | Pinned tag; `below_floor`, `plugin_keys_sort_below_app_keys` | CI `Verus proofs` |
 | F14 | Docs: "sparse", "durable", strict config, hot upgrade, one store per app | README "Operations", "Sessions", limits | README |

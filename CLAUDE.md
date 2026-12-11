@@ -15,8 +15,8 @@ cargo +1.97 check --lib                        # MSRV
 cargo +1.97 check --lib --features fleet,autumn-web/sqlite
 cargo llvm-cov --all-targets --features fleet --fail-under-lines 85 --summary-only
 cargo publish --dry-run
-cargo build --example visits && scripts/smoke-sessions.sh   # real server, sessions
-scripts/verify-verus.sh                        # Verus proofs (CI installs Verus)
+cargo xtask smoke-sessions                                 # real server, sessions
+cargo xtask verus                              # Verus proofs (pinned build)
 ```
 
 `.github/workflows/ci.yml` is the source of truth.
@@ -47,3 +47,7 @@ scripts/verify-verus.sh                        # Verus proofs (CI installs Verus
 version can change the file format. Move the pin on purpose, and say so in
 the CHANGELOG. madmax983/horton#32 (horton 0.19) tracks space reclaim in a
 full store.
+
+## Tasks
+
+CI runs each gate through `cargo xtask <task>` (`xtask/src/repo.rs`). `cargo xtask list` shows the commands. `cargo xtask ci` runs all CI tasks in order. A new CI step is a task plus one `run: cargo xtask <task>` line. Do not put logic in the YAML.
