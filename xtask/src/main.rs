@@ -108,10 +108,10 @@ fn run_step(root: &Path, step: &Step, depth: usize) -> Result<()> {
             .fold(cargo(root), |cmd, (key, value)| cmd.env(key, value))
             .args(args)
             .run(),
-        // `rustup run` picks the toolchain. `RUSTUP_TOOLCHAIN` of the outer
-        // cargo must not pick it.
+        // `rustup run` picks the toolchain and installs it when it is
+        // missing. `RUSTUP_TOOLCHAIN` of the outer cargo must not pick it.
         Step::Toolchain(toolchain, args) => sh::cmd("rustup")
-            .args(["run", toolchain, "cargo"])
+            .args(["run", "--install", toolchain, "cargo"])
             .args(args)
             .env_remove("RUSTUP_TOOLCHAIN")
             .dir(root)
