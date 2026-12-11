@@ -12,6 +12,10 @@ keywords = ["autumn", "plugin", "key-value", "lsm", "session"]
 categories = ["web-programming", "database-implementations"]
 exclude = [".github/", "CLAUDE.md", "verification/", "docs/plan.md"]
 
+[workspace]
+# The xtask crate is the task runner. It is not published.
+members = [".", "xtask"]
+
 [features]
 # A fleet of horton stores: one store for each tenant or slot.
 fleet = ["autumn-web/db", "dep:axum", "dep:http"]

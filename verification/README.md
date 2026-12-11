@@ -14,8 +14,8 @@ tests and property tests check the runtime fns against the same rules.
 Run all specs:
 
 ```sh
-scripts/verify-verus.sh                   # uses `verus` on PATH
-VERUS_BIN=/path/to/verus scripts/verify-verus.sh
+cargo xtask verus                         # builds the pinned Verus
+VERUS=/path/to/verus VERUS_Z3_PATH=/path/to/z3 cargo xtask verus
 ```
 
 CI runs the same script in the `verus` job of `.github/workflows/ci.yml`. It uses the pinned Verus release while that release exists. Verus deletes old rolling releases; CI then uses the newest one and prints a warning to move the pin.
