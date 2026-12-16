@@ -37,8 +37,10 @@ The crate follows [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
-- Support `autumn-web` 0.11. The plugin now needs `autumn-web` 0.11 and
+- Support `autumn-web` 0.12. The plugin now needs `autumn-web` 0.12 and
   Rust 1.97.
+- The fleet has the name `horton` (`FLEET_NAME`). It joins the slot
+  ownership that the app shares between its fleets (`join_ownership`).
 
 ### Added
 

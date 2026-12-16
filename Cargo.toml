@@ -23,7 +23,7 @@ fleet = ["autumn-web/db", "dep:axum", "dep:http"]
 [dependencies]
 # Lean: the plugin uses only the always-on surfaces (plugin, actuator,
 # session, config, test). The app's own features unify on top.
-autumn-web = { version = "0.11.0", default-features = false }
+autumn-web = { version = "0.12.0", default-features = false }
 # The fleet extractor (feature `fleet`).
 axum = { version = "0.8", default-features = false, optional = true }
 http = { version = "1", optional = true }
@@ -37,7 +37,7 @@ toml = "1.1"
 tracing = "0.1"
 
 [dev-dependencies]
-autumn-web = { version = "0.11.0", default-features = false, features = ["plugin-conformance", "sqlite"] }
+autumn-web = { version = "0.12.0", default-features = false, features = ["plugin-conformance", "sqlite"] }
 criterion = { version = "0.8.2", default-features = false, features = ["cargo_bench_support"] }
 proptest = "1"
 tempfile = "3"
